@@ -19,3 +19,6 @@ updateNotifier: false
 
 overrides:
   typescript: ^6.0.3
+
+allowBuilds:
+  '@ast-grep/cli': true

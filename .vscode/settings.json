@@ -1,5 +1,7 @@
 {
-  "[nginx]": { "editor.formatOnSave": true },
+  "[nginx]": {
+    "editor.formatOnSave": true
+  },
   "[shellscript]": {
     "editor.formatOnSave": true
   },
@@ -21,12 +23,26 @@
     { "fixable": true, "rule": "style/*", "severity": "off" }
   ],
   "eslint.validate": [
+    "astro",
+    "css",
     "dockercompose",
+    "gql",
+    "graphql",
+    "html",
     "javascript",
+    "javascriptreact",
     "json",
     "jsonc",
+    "less",
     "markdown",
+    "pcss",
+    "postcss",
+    "scss",
+    "svelte",
     "toml",
+    "typescript",
+    "typescriptreact",
+    "vue",
     "xml",
     "yaml"
   ],
