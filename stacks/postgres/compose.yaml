@@ -10,6 +10,16 @@ services:
       POSTGRES_PASSWORD_FILE: /run/secrets/POSTGRES_PASSWORD
       POSTGRES_USER: '${POSTGRES_USER:?must be set}'
       TZ: UTC
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_interval: 1s
+      start_period: 40s
+      # TCP rather than the socket: during initdb the temporary server listens on the socket only.
+      test:
+        - CMD-SHELL
+        - 'pg_isready -q -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"'
+      timeout: 10s
     image: 'postgres:18'
     logging:
       driver: json-file
@@ -21,6 +31,8 @@ services:
     restart: always
     secrets:
       - POSTGRES_PASSWORD
+    security_opt:
+      - no-new-privileges:true
     shm_size: 256m
     stop_grace_period: 1m
     volumes:

@@ -27,6 +27,8 @@ services:
       - '${RABBITMQ_EXPOSE_HOST:?must be set}:${RABBITMQ_AMQP_EXPOSE_PORT:?must be set}:5672'
       - '${RABBITMQ_EXPOSE_HOST:?must be set}:${RABBITMQ_MANAGEMENT_EXPOSE_PORT:?must be set}:15672'
     restart: always
+    security_opt:
+      - no-new-privileges:true
     stop_grace_period: 1m
     ulimits:
       nofile:

@@ -59,10 +59,12 @@ services:
 
   rustfs-permissions:
     command:
-      - chown
-      - -R
-      - 10001:10001
-      - /data
+      - -c
+      # Walk the tree only when the owner is wrong; a full pass on every start is slow with many objects.
+      - 'if [ "$$(stat -c %u:%g /data)" != 10001:10001 ]; then chown -R 10001:10001 /data; fi'
+    entrypoint:
+      - /bin/sh
+      - -eu
     image: 'alpine:latest'
     restart: no
     user: root
