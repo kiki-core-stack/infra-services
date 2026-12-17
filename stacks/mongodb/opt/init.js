@@ -1,6 +1,6 @@
-/* global db, print, sleep */
+/* global db, print, sleep -- Provided by mongosh. */
 
-/* eslint-disable perfectionist/sort-objects -- MongoDB command names must remain the first key. */
+// MongoDB command names must be the first key; do not sort command documents.
 
 // Initiate rs set
 const admin = db.getSiblingDB('admin');
@@ -37,7 +37,6 @@ print('Single-node replica set is PRIMARY');
 // auto upgrade fcv
 const { versionArray } = admin.runCommand({ buildInfo: 1 });
 if (versionArray[0] !== 9 || versionArray[1] !== 0) throw new Error('Automatic FCV upgrade requires MongoDB 9.0');
-// MongoDB command names must be the first key; do not sort command documents.
 const { featureCompatibilityVersion: fcv } = admin.runCommand({
     getParameter: 1,
     featureCompatibilityVersion: 1,

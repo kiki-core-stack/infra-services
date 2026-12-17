@@ -8,6 +8,7 @@ export default antfu(
             '**/*.*',
             '!.vscode/',
             '!.vscode/**/*.json',
+            '!**/*.js',
             '!**/*.yaml',
             '!eslint.config.mjs',
             '!package.json',
