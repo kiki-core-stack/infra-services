@@ -1,0 +1,20 @@
+# Mounted as config.d/server.yaml, which merges after the image's config.d/docker_related_config.xml, so `@replace` drops
+# its `::` listener.
+listen_host:
+  '@replace': replace
+  '#text': 0.0.0.0
+
+# Log to stdout only, like the other services, leaving rotation to the Docker logging driver.
+logger:
+  console: 1
+  errorlog:
+    '@remove': remove
+  level: information
+  log:
+    '@remove': remove
+
+part_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+query_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE

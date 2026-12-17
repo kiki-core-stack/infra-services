@@ -1,6 +1,7 @@
 name: '${PROJECT_NAME:?must be set}-infra-services'
 
 include:
+  # - ./stacks/clickhouse/compose.yaml
   - ./stacks/dragonfly/compose.yaml
   - ./stacks/mongodb/compose.yaml
   # - ./stacks/postgres/compose.yaml

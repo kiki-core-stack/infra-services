@@ -1,0 +1,9 @@
+users:
+  default:
+    # Lets create-environment.sh manage the environment users with SQL; they are stored under the data path.
+    access_management: 1
+    networks:
+      '@replace': replace
+      ip:
+        - 127.0.0.1
+        - ::1
