@@ -13,8 +13,44 @@ logger:
   log:
     '@remove': remove
 
+# The image enables these system log tables without a TTL, so they grow forever; processors_profile_log, blob_storage_log
+# and zookeeper_log already default to 30 days.
+asynchronous_metric_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+background_schedule_pool_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+backup_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+error_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+metric_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
 part_log:
   ttl: event_date + INTERVAL 30 DAY DELETE
 
 query_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+query_metric_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+query_thread_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+query_views_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+s3queue_log:
+  ttl: event_date + INTERVAL 30 DAY DELETE
+
+# Duplicates the stdout log.
+text_log:
+  '@remove': remove
+
+trace_log:
   ttl: event_date + INTERVAL 30 DAY DELETE
