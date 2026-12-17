@@ -35,7 +35,7 @@ services:
         - -fsS
         - http://127.0.0.1:9000/health
       timeout: 10s
-    image: 'rustfs/rustfs:1.0.6'
+    image: 'rustfs/rustfs:1.0.7'
     logging:
       driver: json-file
       options:
