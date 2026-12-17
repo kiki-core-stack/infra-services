@@ -7,8 +7,15 @@ services:
     command:
       - --cluster_mode=emulated
       - --lock_on_hashtags
+      # A fixed name overwrites one snapshot; the default dump-{timestamp} adds a file set per save and never deletes old ones.
+      - --dbfilename=dump
+      # Without a schedule Dragonfly only saves on shutdown, so a crash loses everything since the last start.
+      - --snapshot_cron=*/30 * * * *
     container_name: '${PROJECT_NAME:?must be set}-dragonfly'
-    entrypoint: /opt/dragonfly/entrypoint.sh
+    entrypoint:
+      - /usr/bin/tini
+      - --
+      - /opt/dragonfly/entrypoint.sh
     image: docker.dragonflydb.io/dragonflydb/dragonfly
     logging:
       driver: json-file
@@ -20,6 +27,8 @@ services:
     restart: always
     secrets:
       - DRAGONFLY_PASSWORD
+    security_opt:
+      - no-new-privileges:true
     ulimits:
       memlock: -1
     volumes:

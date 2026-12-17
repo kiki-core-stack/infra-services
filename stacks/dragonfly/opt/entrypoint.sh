@@ -18,12 +18,14 @@ else
 fi
 
 if [ -n "${DRAGONFLY_PASSWORD}" ]; then
-    if [ "${#DRAGONFLY_PASSWORD}" -ge 96 ]; then
-        exec dragonfly --logtostderr --requirepass "${DRAGONFLY_PASSWORD}" "$@"
-    else
+    if [ "${#DRAGONFLY_PASSWORD}" -lt 96 ]; then
         echo 'Error: "DRAGONFLY_PASSWORD" length must be at least 96 characters' >&2
         exit 1
     fi
-else
-    exec dragonfly --logtostderr "$@"
+
+    # Dragonfly reads DFLY_<flag> from the environment; --requirepass would expose it to every host user through ps.
+    export DFLY_requirepass="${DRAGONFLY_PASSWORD}"
 fi
+
+# The image's entrypoint drops root to the dfly user.
+exec entrypoint.sh dragonfly --logtostderr "$@"
