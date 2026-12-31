@@ -1,0 +1,44 @@
+secrets:
+  VALKEY_PASSWORD:
+    environment: VALKEY_PASSWORD
+
+services:
+  valkey:
+    command:
+      # The default snapshot schedule alone loses every write since the last snapshot on a crash.
+      - --appendonly
+      - yes
+    container_name: '${PROJECT_NAME:?must be set}-valkey'
+    entrypoint:
+      - tini
+      - --
+      - /opt/valkey/entrypoint.sh
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_interval: 1s
+      start_period: 40s
+      test:
+        - CMD-SHELL
+        - 'REDISCLI_AUTH="$$(cat /run/secrets/VALKEY_PASSWORD)" valkey-cli ping | grep -qx PONG'
+      timeout: 10s
+    image: 'valkey/valkey:9'
+    logging:
+      driver: json-file
+      options:
+        max-file: '5'
+        max-size: 10m
+    # ports:
+    #   - '${VALKEY_EXPOSE_HOST:?must be set}:${VALKEY_EXPOSE_PORT:?must be set}:6379'
+    restart: always
+    secrets:
+      - VALKEY_PASSWORD
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 1m
+    volumes:
+      - './opt:/opt/valkey:ro'
+      - 'valkey-data:/data'
+
+volumes:
+  valkey-data:
