@@ -47,12 +47,14 @@ services:
         hard: 64000
         soft: 64000
     volumes:
-      - '${MONGODB_BACKUPS_PATH:?must be set}:/mnt/backups'
-      - '${MONGODB_FILES_PATH:?must be set}:/data/db'
       - './etc/mongod.yaml:/etc/mongod.yaml:ro'
       - './etc/mongosh.yaml:/etc/mongosh.conf:ro'
       - './opt:/opt/mongodb:ro'
+
       - 'mongodb-config:/data/configdb'
+
+      - '${MONGODB_BACKUPS_PATH:?must be set}:/mnt/backups'
+      - '${MONGODB_FILES_PATH:?must be set}:/data/db'
 
   mongodb-init:
     command:
@@ -95,9 +97,10 @@ services:
     restart: no
     user: root
     volumes:
+      - 'mongodb-config:/data/configdb'
+
       - '${MONGODB_BACKUPS_PATH:?must be set}:/mnt/backups'
       - '${MONGODB_FILES_PATH:?must be set}:/data/db'
-      - 'mongodb-config:/data/configdb'
 
 volumes:
   mongodb-config:

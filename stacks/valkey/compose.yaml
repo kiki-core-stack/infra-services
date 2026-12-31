@@ -38,6 +38,7 @@ services:
     stop_grace_period: 1m
     volumes:
       - './opt:/opt/valkey:ro'
+
       - 'valkey-data:/data'
 
 volumes:

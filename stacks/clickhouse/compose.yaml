@@ -34,6 +34,7 @@ services:
         hard: 262144
         soft: 262144
     volumes:
-      - '${CLICKHOUSE_FILES_PATH:?must be set}:/var/lib/clickhouse'
       - './etc/server.yaml:/etc/clickhouse-server/config.d/server.yaml:ro'
       - './etc/users.yaml:/etc/clickhouse-server/users.d/users.yaml:ro'
+
+      - '${CLICKHOUSE_FILES_PATH:?must be set}:/var/lib/clickhouse'
