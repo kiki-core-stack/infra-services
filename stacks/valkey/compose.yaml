@@ -20,7 +20,8 @@ services:
       start_period: 40s
       test:
         - CMD-SHELL
-        - 'REDISCLI_AUTH="$$(cat /run/secrets/VALKEY_PASSWORD)" valkey-cli ping | grep -qx PONG'
+        # `read` trims surrounding whitespace like the entrypoint does.
+        - 'read -r REDISCLI_AUTH </run/secrets/VALKEY_PASSWORD; export REDISCLI_AUTH; valkey-cli ping | grep -qx PONG'
       timeout: 10s
     image: 'valkey/valkey:9'
     logging:

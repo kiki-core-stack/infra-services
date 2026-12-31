@@ -8,6 +8,8 @@ VALKEY_PASSWORD=''
 # Compose does not create the secret file when the variable is empty.
 if [ -e /run/secrets/VALKEY_PASSWORD ]; then
     VALKEY_PASSWORD="$(</run/secrets/VALKEY_PASSWORD)"
+    VALKEY_PASSWORD="${VALKEY_PASSWORD#"${VALKEY_PASSWORD%%[![:space:]]*}"}"
+    VALKEY_PASSWORD="${VALKEY_PASSWORD%"${VALKEY_PASSWORD##*[![:space:]]}"}"
 fi
 
 if [ -z "${VALKEY_PASSWORD}" ]; then
