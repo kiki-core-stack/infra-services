@@ -10,6 +10,8 @@ secrets:
 
 services:
   rustfs:
+    cap_drop:
+      - ALL
     container_name: '${PROJECT_NAME:?must be set}-rustfs'
     depends_on:
       rustfs-permissions:
@@ -67,6 +69,8 @@ services:
       - -eu
     image: 'alpine:latest'
     restart: no
+    security_opt:
+      - no-new-privileges:true
     user: root
     volumes:
       - '${RUSTFS_FILES_PATH:?must be set}:/data'

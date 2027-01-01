@@ -1,5 +1,7 @@
 services:
   mongodb:
+    cap_drop:
+      - ALL
     command:
       - mongod
       - --config
@@ -57,6 +59,8 @@ services:
       - '${MONGODB_FILES_PATH:?must be set}:/data/db'
 
   mongodb-init:
+    cap_drop:
+      - ALL
     command:
       - --quiet
       - --file
@@ -71,6 +75,8 @@ services:
       MONGODB_REPLICA_SET_HOST: '${PROJECT_NAME:?must be set}-mongodb:27017'
     image: 'mongodb/mongodb-community-server:9.0-ubi10-slim'
     restart: no
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - './etc/mongosh.yaml:/etc/mongosh.conf:ro'
       - './opt:/opt/mongodb:ro'
@@ -95,6 +101,8 @@ services:
     image: alpine:latest
     network_mode: none
     restart: no
+    security_opt:
+      - no-new-privileges:true
     user: root
     volumes:
       - 'mongodb-config:/data/configdb'
