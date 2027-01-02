@@ -77,6 +77,10 @@ services:
     restart: no
     security_opt:
       - no-new-privileges:true
+    # The image declares both as volumes; unmounted, every recreated container would leave two anonymous volumes behind.
+    tmpfs:
+      - /data/configdb:mode=1777
+      - /data/db:mode=1777
     volumes:
       - './etc/mongosh.yaml:/etc/mongosh.conf:ro'
       - './opt:/opt/mongodb:ro'
